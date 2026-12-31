@@ -88,7 +88,8 @@
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.contact-form select {
   width: 100%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(212, 163, 89, 0.25);
@@ -100,8 +101,14 @@
   transition: all 0.25s ease;
 }
 
+.contact-form select option {
+  background: var(--primary-surface);
+  color: #ffffff;
+}
+
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus,
+.contact-form select:focus {
   outline: none;
   border-color: var(--accent-gold);
   background: rgba(255, 255, 255, 0.08);
@@ -132,16 +139,143 @@
   box-shadow: 0 6px 20px rgba(212, 163, 89, 0.35);
 }
 
+/* Formulaire bénévole */
+.volunteer-container {
+  margin-top: 50px;
+  background: var(--primary-surface);
+  border: 1px solid var(--border-dark);
+  border-radius: 20px;
+  padding: 48px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.volunteer-header {
+  margin-bottom: 32px;
+}
+
+.volunteer-header > p {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+
+.volunteer-header > h4 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.volunteer-form {
+  gap: 24px;
+}
+
+.form-group-block {
+  border: 1px solid rgba(212, 163, 89, 0.2);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group-block legend {
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-light-muted);
+}
+
+.field-label > span {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.radio-option,
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.radio-option input[type="radio"],
+.checkbox-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent-gold);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkbox-option {
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.checkbox-option input[type="checkbox"] {
+  margin-top: 3px;
+}
+
+.form-notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(212, 163, 89, 0.15);
+  border: 1px solid var(--accent-gold);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.form-notification svg {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
 /* Tablette */
 @media (max-width: 1024px) {
   .contact-section {
     padding: 75px 6%;
   }
 
-  .contact-container {
+  .contact-container,
+  .volunteer-container {
     grid-template-columns: 1fr;
     gap: 36px;
     padding: 36px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -151,8 +285,13 @@
     padding: 55px 5%;
   }
 
-  .contact-container {
+  .contact-container,
+  .volunteer-container {
     padding: 24px 20px;
+  }
+
+  .form-group-block {
+    padding: 18px 14px;
   }
 
   .contact-btn {
